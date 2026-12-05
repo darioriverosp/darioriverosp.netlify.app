@@ -1705,6 +1705,53 @@
       }
     }
 
+    /* ---- Etiquetas de especialidades con color propio ---- */
+    .quick-stack span:nth-child(1) { --chip: var(--blue-500); }
+    .quick-stack span:nth-child(2) { --chip: var(--violet); }
+    .quick-stack span:nth-child(3) { --chip: var(--cyan); }
+    .quick-stack span:nth-child(4) { --chip: var(--green); }
+    .quick-stack span:nth-child(5) { --chip: var(--gold); }
+    .quick-stack span:nth-child(6) { --chip: var(--coral); }
+
+    .quick-stack span {
+      border-color: color-mix(in srgb, var(--chip, var(--blue-500)) 38%, transparent);
+      /* tinte con sombra interior: el modo oscuro solo reemplaza el fondo */
+      box-shadow: inset 0 0 0 999px color-mix(in srgb, var(--chip, var(--blue-500)) 10%, transparent);
+    }
+
+    .quick-stack span .icon {
+      color: var(--chip, var(--blue-500));
+    }
+
+    /* ---- Estrella dorada en la valoración ---- */
+    .star,
+    .signal strong .star,
+    .review-stat strong .star {
+      display: inline;
+      margin: 0;
+      color: var(--gold);
+      font-size: inherit;
+      font-weight: inherit;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    /* ---- Banderas de los clientes en las opiniones ---- */
+    .flag {
+      display: inline-flex;
+      vertical-align: -1px;
+      margin-left: 0.3rem;
+      border-radius: 2px;
+      overflow: hidden;
+      box-shadow: 0 0 0 1px rgba(16, 33, 63, 0.15);
+    }
+
+    .flag svg {
+      display: block;
+      width: 20px;
+      height: 14px;
+    }
+
     /* ---- Botón flotante de WhatsApp ---- */
     .wa-float {
       position: fixed;
