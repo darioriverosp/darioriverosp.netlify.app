@@ -1767,6 +1767,11 @@
       line-height: 1.35;
     }
 
+    /* En los encabezados centrados, la píldora también va centrada */
+    .section-heading.center .kicker {
+      justify-self: center;
+    }
+
     .section:not(#contact) .kicker::before {
       content: "";
       flex: 0 0 auto;
