@@ -1723,6 +1723,99 @@
       color: var(--chip, var(--blue-500));
     }
 
+    /* ---- Etiquetas de tecnología de los proyectos: punto y tinte por color ---- */
+    .tags span[data-c="blue"]   { --tag: var(--blue-500); }
+    .tags span[data-c="violet"] { --tag: var(--violet); }
+    .tags span[data-c="cyan"]   { --tag: var(--cyan); }
+    .tags span[data-c="green"]  { --tag: var(--green); }
+    .tags span[data-c="gold"]   { --tag: var(--gold); }
+    .tags span[data-c="coral"]  { --tag: var(--coral); }
+
+    .tags span[data-c] {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.32rem;
+      border-color: color-mix(in srgb, var(--tag) 35%, transparent);
+      box-shadow: inset 0 0 0 999px color-mix(in srgb, var(--tag) 9%, transparent);
+    }
+
+    .tags span[data-c]::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--tag);
+    }
+
+    /* ---- Etiqueta de cada sección con su color ---- */
+    #portfolio      { --kicker: var(--blue-500); }
+    #experience     { --kicker: var(--violet); }
+    #skills         { --kicker: var(--cyan); }
+    #about          { --kicker: var(--green); }
+    #certifications { --kicker: var(--gold); }
+    #reviews        { --kicker: var(--coral); }
+
+    .section:not(#contact) .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      width: fit-content;
+      padding: 0.32rem 0.7rem;
+      border: 1px solid color-mix(in srgb, var(--kicker, var(--blue-500)) 35%, transparent);
+      border-radius: 14px;
+      background: color-mix(in srgb, var(--kicker, var(--blue-500)) 10%, transparent);
+      line-height: 1.35;
+    }
+
+    .section:not(#contact) .kicker::before {
+      content: "";
+      flex: 0 0 auto;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--kicker, var(--blue-500));
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--kicker, var(--blue-500)) 25%, transparent);
+    }
+
+    /* ---- Fechas de la experiencia con el color de cada empleo ---- */
+    .role .date {
+      border-color: color-mix(in srgb, var(--accent, var(--blue-500)) 35%, transparent);
+      box-shadow: inset 0 0 0 999px color-mix(in srgb, var(--accent, var(--blue-500)) 10%, transparent);
+    }
+
+    /* ---- Fondo: luces de color suaves detrás del contenido ---- */
+    :root {
+      --glow-a: rgba(21, 147, 230, 0.16);
+      --glow-b: rgba(124, 92, 255, 0.11);
+      --glow-c: rgba(24, 191, 212, 0.12);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --glow-a: rgba(21, 147, 230, 0.2);
+        --glow-b: rgba(124, 92, 255, 0.16);
+        --glow-c: rgba(24, 191, 212, 0.12);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --glow-a: rgba(21, 147, 230, 0.2);
+      --glow-b: rgba(124, 92, 255, 0.16);
+      --glow-c: rgba(24, 191, 212, 0.12);
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(42rem 32rem at 8% 0%, var(--glow-a), transparent 70%),
+        radial-gradient(38rem 30rem at 100% 35%, var(--glow-b), transparent 70%),
+        radial-gradient(40rem 30rem at 25% 100%, var(--glow-c), transparent 70%);
+    }
+
     /* ---- Estrella dorada en la valoración ---- */
     .star,
     .signal strong .star,
